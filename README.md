@@ -86,6 +86,27 @@ En `dev` los valores por defecto son `root` y clave vacía. En `prod` ninguna cl
 ## Documentación
 La constitución, la especificación, el plan técnico y las tareas están en la carpeta `specs/001-canchaya`.
 
+## Capturas de pantalla
+
+### Landing
+![Landing](docs/img/01-landing.png)
+
+### Inicio de sesión
+![Inicio de sesión](docs/img/02-login.png)
+
+### Panel de inicio
+![Panel de inicio](docs/img/03-inicio.png)
+
+### Canchas y tarifas
+![Canchas y tarifas](docs/img/04-disponibilidad.png)
+
+### Mantenimiento
+![Disponibilidad](docs/img/05-mantenimiento.png)
+
+### Bitácora
+![Bitácora](docs/img/06-bitacora.png)
+
+
 ## Equipo
 - Miguel Angel Diaz Ortega
 - Nicolas Chanaga Jaimes
