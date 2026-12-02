@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Mantenimiento')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <div class="marcador">Mantenimiento</div>
+    <div th:replace="~{fragments :: mensajes}"></div>
+
+    <section class="panel">
+        <h2 class="subtitulo">Bloquear horarios</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(canchas)}">No hay canchas activas para bloquear.</p>
+        <form th:action="@{/mantenimiento}" method="post" class="row g-3" th:unless="${#lists.isEmpty(canchas)}">
+            <div class="col-md-4">
+                <label class="form-label">Cancha</label>
+                <select name="canchaId" class="form-select" required>
+                    <option th:each="c : ${canchas}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" name="fecha" class="form-control" th:value="${hoy}" th:min="${hoy}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Desde</label>
+                <select name="desde" class="form-select">
+                    <option th:each="h : ${#numbers.sequence(0, 23)}" th:value="${h}"
+                            th:text="${#numbers.formatInteger(h, 2) + ':00'}" th:selected="${h == 8}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Hasta</label>
+                <select name="hasta" class="form-select">
+                    <option th:each="h : ${#numbers.sequence(1, 24)}" th:value="${h}"
+                            th:text="${#numbers.formatInteger(h, 2) + ':00'}" th:selected="${h == 12}"></option>
+                </select>
+            </div>
+            <div class="col-md-9">
+                <label class="form-label">Motivo</label>
+                <input name="motivo" class="form-control" maxlength="200" placeholder="Ej. Cambio de césped" required>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button class="btn-gol w-100">Bloquear</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel scroll-x">
+        <h2 class="subtitulo">Bloqueos vigentes</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(bloqueos)}">No hay horarios bloqueados.</p>
+        <table class="tabla" th:unless="${#lists.isEmpty(bloqueos)}">
+            <thead>
+            <tr><th>Cancha</th><th>Fecha</th><th>Horario</th><th>Motivo</th><th>Registrado por</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bloqueos}">
+                <td class="fuerte" th:text="${b.cancha.nombre}"></td>
+                <td th:text="${b.fecha}"></td>
+                <td><span th:text="${b.horaInicio}"></span>:00 a <span th:text="${b.horaInicio + 1}"></span>:00</td>
+                <td th:text="${b.motivo}"></td>
+                <td th:text="${b.creadoPor}"></td>
+                <td>
+                    <form th:action="@{/mantenimiento/{id}/quitar(id=${b.id})}" method="post" class="m-0">
+                        <button class="btn-ghost">Quitar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

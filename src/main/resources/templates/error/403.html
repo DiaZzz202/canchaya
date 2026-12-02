@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Sin acceso')}"></head>
+<body>
+<main class="page login-wrap">
+    <section class="panel login-card">
+        <div class="balon">&#128997;</div>
+        <h1 class="logo">TARJETA <b>ROJA</b></h1>
+        <p class="lema">Tu rol no tiene permiso para entrar aquí.</p>
+        <a class="btn-gol w-100 d-block text-center" th:href="@{/}">Volver al inicio</a>
+    </section>
+</main>
+</body>
+</html>

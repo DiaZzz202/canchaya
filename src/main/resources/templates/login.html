@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Entrar')}"></head>
+<body>
+<main class="page login-wrap">
+    <section class="panel login-card">
+        <div class="balon">&#9917;</div>
+        <h1 class="logo">CANCHA<b>YA</b></h1>
+        <p class="lema">Reserva tu cancha. Juega ya.</p>
+
+        <div class="aviso aviso-error" th:if="${param.error}">Correo o contraseña incorrectos.</div>
+        <div class="aviso aviso-ok" th:if="${param.logout}">Cerraste sesión. ¡Nos vemos en la cancha!</div>
+        <div class="aviso aviso-ok" th:if="${ok}" th:text="${ok}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3 text-start">
+                <label for="username" class="form-label">Correo</label>
+                <input type="email" class="form-control" id="username" name="username" required autofocus>
+            </div>
+            <div class="mb-3 text-start">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-gol w-100">Entrar a la cancha</button>
+        </form>
+
+        <p class="mt-3 mb-1">¿Eres nuevo? <a th:href="@{/registro}">Crea tu cuenta</a></p>
+        <p class="mb-0"><a th:href="@{/}">&larr; Volver al inicio</a></p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Canchas y tarifas')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <div class="marcador">Canchas y tarifas</div>
+    <div th:replace="~{fragments :: mensajes}"></div>
+
+    <section class="panel">
+        <h2 class="subtitulo">1. Registrar cancha</h2>
+        <form th:action="@{/canchas}" method="post" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Nombre de la cancha</label>
+                <input name="nombre" class="form-control" placeholder="Ej. Cancha Maracaná" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Tipo</label>
+                <select name="tipo" class="form-select">
+                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Abre a las</label>
+                <select name="apertura" class="form-select">
+                    <option th:each="h : ${#numbers.sequence(0, 23)}" th:value="${h}"
+                            th:text="${#numbers.formatInteger(h, 2) + ':00'}" th:selected="${h == 8}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Cierra a las</label>
+                <select name="cierre" class="form-select">
+                    <option th:each="h : ${#numbers.sequence(1, 24)}" th:value="${h}"
+                            th:text="${#numbers.formatInteger(h, 2) + ':00'}" th:selected="${h == 22}"></option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn-gol w-100">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2 class="subtitulo">2. Definir tarifa por hora</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(canchas)}">Primero registra una cancha para poder ponerle precio.</p>
+        <form th:action="@{/canchas/tarifa}" method="post" class="row g-3" th:unless="${#lists.isEmpty(canchas)}">
+            <div class="col-md-4">
+                <label class="form-label">Cancha</label>
+                <select name="canchaId" class="form-select" required>
+                    <option th:each="c : ${canchas}" th:value="${c.id}" th:text="${c.nombre}"
+                            th:selected="${c.id == canchaSel}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Días y jornada</label>
+                <select name="franja" class="form-select">
+                    <option th:each="f : ${franjas}" th:value="${f}" th:text="${f.etiqueta}"
+                            th:selected="${f == franjaSel}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Valor por hora (COP)</label>
+                <input name="valor" type="number" min="1" class="form-control" placeholder="Ej. 80000" required>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn-gol w-100">Guardar</button>
+            </div>
+            <div class="col-12">
+                <span class="chip-info">Día: hasta las 5:59 p. m.</span>
+                <span class="chip-info">Noche: desde las 6:00 p. m.</span>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel scroll-x">
+        <h2 class="subtitulo">Tus canchas</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(filas)}">Aún no hay canchas registradas.</p>
+        <table class="tabla" th:unless="${#lists.isEmpty(filas)}">
+            <thead>
+            <tr>
+                <th>Nombre</th><th>Tipo</th><th>Horario</th>
+                <th>L-V · Día</th><th>L-V · Noche</th><th>S-D · Día</th><th>S-D · Noche</th>
+                <th>Estado</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${filas}">
+                <td class="fuerte" th:text="${f['cancha'].nombre}"></td>
+                <td th:text="${f['cancha'].tipo.etiqueta}"></td>
+                <td><span th:text="${f['cancha'].horaApertura}"></span>:00 a <span th:text="${f['cancha'].horaCierre}"></span>:00</td>
+                <td th:text="${f['sd']}"></td>
+                <td th:text="${f['sn']}"></td>
+                <td th:text="${f['fd']}"></td>
+                <td th:text="${f['fn']}"></td>
+                <td>
+                    <span class="pill" th:classappend="${f['cancha'].activa} ? 'estado-CONFIRMADA' : 'estado-LIBERADA'"
+                          th:text="${f['cancha'].activa} ? 'ACTIVA' : 'INACTIVA'"></span>
+                </td>
+                <td>
+                    <div class="fila-acciones">
+                        <form th:action="@{/canchas/{id}/estado(id=${f['cancha'].id})}" method="post" class="m-0">
+                            <button class="btn-ghost">Activar / desactivar</button>
+                        </form>
+                        <form th:action="@{/canchas/{id}/eliminar(id=${f['cancha'].id})}" method="post" class="m-0"
+                              onsubmit="return confirm('¿Eliminar esta cancha? Esta acción no se puede deshacer.')">
+                            <button class="btn-peligro btn-chico">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

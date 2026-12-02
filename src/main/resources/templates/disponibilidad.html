@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Disponibilidad')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <div class="marcador">Disponibilidad</div>
+    <div th:replace="~{fragments :: mensajes}"></div>
+
+    <section class="panel">
+        <form th:action="@{/disponibilidad}" method="get" class="row g-2">
+            <div class="col-md-5">
+                <label class="form-label">Cancha</label>
+                <select name="canchaId" class="form-select">
+                    <option th:each="c : ${canchas}" th:value="${c.id}" th:text="${c.nombre}"
+                            th:selected="${c.id == canchaId}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">¿Qué día quieres jugar?</label>
+                <input type="date" name="fecha" class="form-control" th:value="${fecha}" th:min="${hoy}">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button class="btn-gol w-100">Ver horarios</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel" th:if="${#lists.isEmpty(canchas)}">
+        <p class="m-0">Todavía no hay canchas activas. El Administrador debe registrarlas.</p>
+    </section>
+
+    <form th:action="@{/reservas}" method="post" th:unless="${#lists.isEmpty(slots)}">
+        <input type="hidden" name="canchaId" th:value="${canchaId}">
+        <input type="hidden" name="fecha" th:value="${fecha}">
+
+        <div class="fecha-banner">
+            <span class="fecha-texto" th:text="${fechaTexto}"></span>
+            <span class="pill estado-PENDIENTE_ABONO" th:text="${tipoDia}"></span>
+        </div>
+
+        <section class="panel" th:if="${eligeCliente}">
+            <label class="form-label">Reservar a nombre de</label>
+            <select name="clienteId" class="form-select">
+                <option value="">Elige un cliente</option>
+                <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre + ' · ' + c.correo}"></option>
+            </select>
+        </section>
+
+        <div class="leyenda">
+            <span class="pill estado-CONFIRMADA">Libre</span>
+            <span class="pill estado-CANCELADA">Ocupada</span>
+            <span class="pill estado-LIBERADA">Pasada</span>
+            <span class="leyenda-tip" th:if="${puedeReservar}">Toca un horario libre para reservarlo</span>
+            <span class="leyenda-tip" th:unless="${puedeReservar}">Solo consulta: tu rol no crea reservas</span>
+        </div>
+
+        <div class="slots">
+            <th:block th:each="s : ${slots}">
+                <button type="submit" name="hora" th:value="${s['hora']}" class="slot slot-libre"
+                        th:if="${s['reservable'] and puedeReservar}">
+                    <span class="slot-hora" th:text="${s['horario']}"></span>
+                    <span class="slot-franja" th:text="${s['franja']}"></span>
+                    <span class="slot-valor" th:text="${s['valor']}"></span>
+                    <span class="slot-estado">Reservar</span>
+                </button>
+                <div class="slot" th:classappend="${s['clase']}" th:unless="${s['reservable'] and puedeReservar}">
+                    <span class="slot-hora" th:text="${s['horario']}"></span>
+                    <span class="slot-franja" th:text="${s['franja']}"></span>
+                    <span class="slot-valor" th:text="${s['valor']}"></span>
+                    <span class="slot-estado" th:text="${s['estado']}"></span>
+                </div>
+            </th:block>
+        </div>
+    </form>
+</main>
+</body>
+</html>

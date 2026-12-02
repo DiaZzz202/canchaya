@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Reserva tu cancha')}"></head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}"><span class="ball">&#9917;</span> CANCHA<b>YA</b></a>
+    <nav class="links">
+        <a href="#como">Cómo funciona</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#roles">Roles</a>
+    </nav>
+    <div class="user">
+        <a class="btn-gol" th:if="${usuarioNombre}" th:href="@{/inicio}">Ir a mi panel</a>
+        <a class="btn-gol" th:unless="${usuarioNombre}" th:href="@{/login}">Entrar</a>
+    </div>
+</header>
+
+<main class="page landing">
+    <section class="hero-land">
+        <div class="hero-balon">&#9917;</div>
+        <p class="kicker">Reservas de canchas sintéticas</p>
+        <h1>Reserva tu cancha.<br><b>Juega ya.</b></h1>
+        <p class="lead">Horarios que nunca se cruzan, pagos con registro y cada operación auditada.</p>
+        <div class="hero-botones">
+            <a class="btn-gol" th:href="@{/login}">Entrar a la cancha</a>
+            <a class="btn-borde" th:href="@{/registro}">Crear cuenta</a>
+            <a class="btn-borde" href="#como">Ver cómo funciona</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat"><b>0</b><span>horarios cruzados</span></div>
+        <div class="stat"><b>30%</b><span>de abono para confirmar</span></div>
+        <div class="stat"><b>2 H</b><span>para pagar el abono</span></div>
+        <div class="stat"><b>5</b><span>roles con permisos propios</span></div>
+    </section>
+
+    <section id="como">
+        <h2 class="seccion-t">¿Cómo <b>funciona</b>?</h2>
+        <div class="pasos">
+            <article class="paso">
+                <div class="num">1</div>
+                <h3>Elige tu horario</h3>
+                <p>Consulta la disponibilidad por cancha y por fecha. Los horarios libres brillan en verde.</p>
+            </article>
+            <article class="paso">
+                <div class="num">2</div>
+                <h3>Abona el 30 %</h3>
+                <p>Tienes 2 horas para pagar el abono. Si no llega, el horario se libera solo para otros equipos.</p>
+            </article>
+            <article class="paso">
+                <div class="num">3</div>
+                <h3>Juega y paga el saldo</h3>
+                <p>Llegas a la cancha y el personal registra el saldo. Todo queda anotado.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="ventajas">
+        <h2 class="seccion-t">¿Por qué <b>CanchaYa</b>?</h2>
+        <div class="ventajas">
+            <article class="ventaja">
+                <span class="v-ico">&#128274;</span>
+                <h3>Sin doble reserva</h3>
+                <p>Aunque dos personas pidan el mismo horario al mismo tiempo, solo una lo consigue.</p>
+            </article>
+            <article class="ventaja">
+                <span class="v-ico">&#129534;</span>
+                <h3>Pagos con registro</h3>
+                <p>Cada abono y cada saldo guarda quién lo recibió y cuándo.</p>
+            </article>
+            <article class="ventaja">
+                <span class="v-ico">&#128260;</span>
+                <h3>Cancela y libera</h3>
+                <p>Si cancelas, el horario vuelve a quedar disponible al instante.</p>
+            </article>
+            <article class="ventaja">
+                <span class="v-ico">&#128176;</span>
+                <h3>Tarifas claras</h3>
+                <p>Precio distinto para el día, la noche y el fin de semana, visible antes de reservar.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="roles">
+        <h2 class="seccion-t">Cada quien, a <b>lo suyo</b></h2>
+        <div class="roles-grid">
+            <article class="rol-card">
+                <h3>Administrador</h3>
+                <p>Crea y elimina canchas, define tarifas y supervisa todas las reservas.</p>
+            </article>
+            <article class="rol-card">
+                <h3>Recepcionista</h3>
+                <p>Reserva por los clientes, registra el saldo recibido y cancela.</p>
+            </article>
+            <article class="rol-card">
+                <h3>Cliente</h3>
+                <p>Reserva, abona, cancela y ve solo sus propias reservas.</p>
+            </article>
+            <article class="rol-card">
+                <h3>Mantenimiento</h3>
+                <p>Consulta la agenda de las canchas.</p>
+                <span class="pill estado-LIBERADA">Más funciones próximamente</span>
+            </article>
+            <article class="rol-card">
+                <h3>Auditor</h3>
+                <p>Revisa quién hizo qué y cuándo.</p>
+                <span class="pill estado-LIBERADA">Próximamente</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel cta">
+        <h2 class="seccion-t m-0">¿Listo para el <b>partido</b>?</h2>
+        <p>Entra con tu cuenta y reserva tu horario.</p>
+        <a class="btn-gol" th:href="@{/login}">Entrar a la cancha</a>
+    </section>
+</main>
+
+<footer class="pie">
+    <p class="m-0">CanchaYa · Proyecto de Programación en Java · Unidades Tecnológicas de Santander</p>
+</footer>
+</body>
+</html>

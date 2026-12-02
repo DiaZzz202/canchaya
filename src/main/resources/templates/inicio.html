@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <section class="hero">
+        <div class="marcador">Bienvenido, <span th:text="${usuarioNombre}">Usuario</span></div>
+        <p class="sub">Rol: <span class="pill estado-CONFIRMADA" th:text="${usuarioRol}">ROL</span></p>
+    </section>
+
+    <section class="panel" th:if="${reservaRapida}">
+        <h2 class="subtitulo">Reserva rápida</h2>
+        <form th:action="@{/disponibilidad}" method="get" class="row g-2" th:unless="${#lists.isEmpty(canchas)}">
+            <div class="col-md-5">
+                <select name="canchaId" class="form-select" required>
+                    <option th:each="c : ${canchas}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <input type="date" name="fecha" class="form-control" th:value="${hoy}" th:min="${hoy}" required>
+            </div>
+            <div class="col-md-3"><button class="btn-gol w-100">Ver horarios</button></div>
+        </form>
+        <p class="m-0" th:if="${#lists.isEmpty(canchas)}">Todavía no hay canchas activas.</p>
+    </section>
+
+    <section class="tiles">
+        <a class="tile" th:each="m : ${menu}" th:href="@{${m.url}}">
+            <span class="tile-ico" th:utext="${m.icono}"></span>
+            <span class="tile-t" th:text="${m.titulo}">Opción</span>
+            <span class="tile-d" th:text="${m.descripcion}">Descripción</span>
+        </a>
+    </section>
+
+    <section class="panel" th:if="${#lists.isEmpty(menu)}">
+        <p class="m-0">Tu rol consultará la bitácora de operaciones, que llega en el Sprint 3.</p>
+    </section>
+</main>
+</body>
+</html>

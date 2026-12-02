@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Bitácora')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <div class="marcador">Bitácora</div>
+
+    <section class="panel">
+        <form th:action="@{/bitacora}" method="get" class="row g-3">
+            <div class="col-md-9">
+                <label class="form-label">Filtrar por usuario, acción o resultado</label>
+                <input name="q" class="form-control" th:value="${q}" placeholder="Ej. cliente@canchaya.test, Abono, RECHAZADO">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button class="btn-gol w-100">Filtrar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel scroll-x">
+        <h2 class="subtitulo">Últimas operaciones</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(registros)}">No hay registros con ese filtro.</p>
+        <table class="tabla" th:unless="${#lists.isEmpty(registros)}">
+            <thead>
+            <tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td th:text="${#temporals.format(r.creadoEn, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                <td th:text="${r.usuarioCorreo}"></td>
+                <td class="fuerte" th:text="${r.accion}"></td>
+                <td th:text="${r.detalle}"></td>
+                <td><span class="pill" th:classappend="${r.resultado == 'OK'} ? 'estado-CONFIRMADA' : 'estado-CANCELADA'"
+                          th:text="${r.resultado}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabecera('Reservas')}"></head>
+<body>
+<header th:replace="~{fragments :: menu}"></header>
+<main class="page">
+    <div class="marcador">Reservas</div>
+    <div th:replace="~{fragments :: mensajes}"></div>
+
+    <section class="panel" th:if="${#lists.isEmpty(reservas)}">
+        <p class="m-0">Todavía no hay reservas. Ve a <a th:href="@{/disponibilidad}">Disponibilidad</a> y elige un horario.</p>
+    </section>
+
+    <article class="ticket" th:each="r : ${reservas}">
+        <div class="ticket-stub">
+            <div class="stub-fecha" th:text="${r.fecha}"></div>
+            <div class="stub-hora" th:text="${r.horario}"></div>
+        </div>
+        <div class="ticket-body">
+            <div class="ticket-head">
+                <h3 class="ticket-cancha" th:text="${r.cancha}"></h3>
+                <span class="pill" th:classappend="'estado-' + ${r.estado}" th:text="${r.estadoTexto}"></span>
+            </div>
+            <p class="ticket-cliente">Cliente: <b th:text="${r.cliente}"></b></p>
+            <div class="cuentas">
+                <div><small>Total</small><strong th:text="${r.total}"></strong></div>
+                <div><small>Pagado</small><strong th:text="${r.pagado}"></strong></div>
+                <div><small>Saldo</small><strong th:text="${r.saldo}"></strong></div>
+            </div>
+            <p class="vence" th:if="${r.vence}" th:text="${r.vence}"></p>
+            <p class="vence ok" th:if="${r.pagada}">Pagada completamente</p>
+
+            <p class="nota-pago" th:if="${r.puedeAbonar}">
+                Abona lo que quieras desde <b th:text="${r.minimoTexto}"></b> (30 %) hasta <b th:text="${r.total}"></b>.
+                El resto lo pagas en la cancha.
+            </p>
+
+            <div class="acciones">
+                <form th:if="${r.puedeAbonar}" th:action="@{/reservas/{id}/abono(id=${r.id})}" method="post" class="abono">
+                    <input type="number" name="valor" class="form-control"
+                           th:value="${r.minimoNumero}" th:min="${r.minimoNumero}" th:max="${r.totalNumero}" required>
+                    <button class="btn-gol">Abonar</button>
+                </form>
+                <form th:if="${r.puedeAbonar}" th:action="@{/reservas/{id}/abono(id=${r.id})}" method="post">
+                    <input type="hidden" name="valor" th:value="${r.totalNumero}">
+                    <button class="btn-ghost btn-todo">Pagar todo</button>
+                </form>
+                <form th:if="${r.puedePagarSaldo}" th:action="@{/reservas/{id}/saldo(id=${r.id})}" method="post">
+                    <button class="btn-gol">Registrar saldo recibido</button>
+                </form>
+                <form th:if="${r.puedeCancelar}" th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post">
+                    <button class="btn-peligro">Cancelar</button>
+                </form>
+            </div>
+        </div>
+    </article>
+</main>
+</body>
+</html>
